@@ -1,0 +1,195 @@
+import os
+import subprocess
+import numpy as np
+import torch
+from datetime import datetime
+from ..utils import get_image_size, generate_template_string
+
+
+def get_ffmpeg_path():
+    """Get ffmpeg path"""
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    ffmpeg_dir = os.path.join(current_dir, '..', 'ffmpeg')
+    ffmpeg_dir = os.path.abspath(ffmpeg_dir)
+    ffmpeg_path = os.path.join(ffmpeg_dir, 'ffmpeg.exe')
+    
+    if os.path.exists(ffmpeg_path):
+        return ffmpeg_path
+    else:
+        return None
+
+
+def get_comfyui_output_dir():
+    """Get ComfyUI output directory"""
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    comfyui_root = os.path.dirname(os.path.dirname(os.path.dirname(current_dir)))
+    output_dir = os.path.join(comfyui_root, 'output')
+    return output_dir
+
+
+def resolve_output_path(output_path):
+    """Resolve output path, if relative path then relative to ComfyUI/output directory"""
+    output_path = output_path.strip()
+    
+    if os.path.isabs(output_path):
+        return os.path.abspath(output_path)
+    
+    comfyui_output = get_comfyui_output_dir()
+    return os.path.join(comfyui_output, output_path)
+
+
+def generate_timestamp_filename(filename_prefix):
+    """Generate filename with timestamp"""
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    return f"{filename_prefix}_{timestamp}"
+
+
+class HEVCAlphaVideo:
+    def __init__(self):
+        pass
+
+    @classmethod
+    def INPUT_TYPES(s):
+        return {
+            "required": {
+                "images": ("IMAGE",),
+                "fps": ("FLOAT", {
+                    "default": 30,
+                    "min": 1,
+                    "max": 120,
+                    "step": 1,
+                    "display": "number",
+                }),
+                "filename_prefix": ("STRING", {"default": "hevc_alpha_video"}),
+                "output_path": ("STRING", {"default": "hevc_alpha_videos"}),
+                "crf": ("INT", {
+                    "default": 23,
+                    "min": 0,
+                    "max": 51,
+                    "step": 1,
+                    "display": "number",
+                }),
+                "pixel_format": (["yuva420p", "yuva420p10le", "yuva444p", "yuva444p10le"], {"default": "yuva420p",}),
+            },
+            "optional": {
+                "audio": ("AUDIO",),
+            }
+        }
+
+    RETURN_TYPES = ("STRING",)
+    RETURN_NAMES = ("output_file",)
+    FUNCTION = "encode_images_to_hevc_alpha"
+    OUTPUT_NODE = True
+    CATEGORY = "🎥HEVC Alpha"
+
+    def encode_images_to_hevc_alpha(self, images, fps, filename_prefix, output_path, crf, pixel_format, audio=None):
+        try:
+            import tempfile
+            import shutil
+            from ..utils import tensor2pil
+
+            output_path = resolve_output_path(output_path)
+
+            if not os.path.exists(output_path):
+                os.makedirs(output_path, exist_ok=True)
+
+            final_audio_path = None
+            if audio is not None:
+                if hasattr(audio, '__class__') and audio.__class__.__name__ == 'LazyAudioMap':
+                    final_audio_path = audio.file
+                elif isinstance(audio, str):
+                    final_audio_path = audio
+                else:
+                    final_audio_path = str(audio)
+
+            if final_audio_path and not os.path.exists(final_audio_path):
+                raise ValueError(f"audio_path: {final_audio_path} does not exist")
+
+            temp_dir = tempfile.mkdtemp(prefix="hevc_alpha_video_")
+
+            try:
+                for i, img_tensor in enumerate(images):
+                    img_pil = tensor2pil(img_tensor)
+                    if img_pil.mode != 'RGBA':
+                        img_pil = img_pil.convert('RGBA')
+                    temp_path = os.path.join(temp_dir, f"frame_{i:06d}.png")
+                    img_pil.save(temp_path, 'PNG')
+
+                img_template_string = "frame_%06d.png"
+
+                filename_with_timestamp = generate_timestamp_filename(filename_prefix)
+                output_file = os.path.join(output_path, f"{filename_with_timestamp}.mov")
+
+                ffmpeg_path = get_ffmpeg_path()
+                if ffmpeg_path is None:
+                    raise ValueError("FFmpeg not found. Please check if ffmpeg exists in ComfyUI-HEVC-Alpha/ffmpeg/ directory")
+
+                if final_audio_path:
+                    cmd = [
+                        ffmpeg_path,
+                        '-framerate', str(fps),
+                        '-i', f'{temp_dir}/{img_template_string}',
+                        '-i', final_audio_path,
+                        '-c:v', 'libx265',
+                        '-pix_fmt', pixel_format,
+                        '-crf', str(crf),
+                        '-c:a', 'aac',
+                        '-b:a', '192k',
+                        '-shortest',
+                        '-y',
+                        output_file
+                    ]
+                else:
+                    cmd = [
+                        ffmpeg_path,
+                        '-framerate', str(fps),
+                        '-i', f'{temp_dir}/{img_template_string}',
+                        '-c:v', 'libx265',
+                        '-pix_fmt', pixel_format,
+                        '-crf', str(crf),
+                        '-y',
+                        output_file
+                    ]
+
+                result = subprocess.run(cmd, stderr=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+
+                if result.returncode != 0:
+                    print(f"FFmpeg Error: {result.stderr}")
+                    raise ValueError(f"FFmpeg Error: {result.stderr}")
+                else:
+                    print(f"Successfully created HEVC Alpha video: {output_file}")
+
+                video_info = {
+                    "source_fps": fps,
+                    "source_frame_count": len(images),
+                    "source_duration": len(images) / fps,
+                    "source_width": images[0].shape[1],
+                    "source_height": images[0].shape[0],
+                    "loaded_fps": fps,
+                    "loaded_frame_count": len(images),
+                    "loaded_duration": len(images) / fps,
+                    "loaded_width": images[0].shape[1],
+                    "loaded_height": images[0].shape[0],
+                }
+
+                preview = {
+                    "filename": os.path.basename(output_file),
+                    "subfolder": os.path.relpath(os.path.dirname(output_file), get_comfyui_output_dir()),
+                    "type": "output",
+                    "format": "video/hevc-alpha-mov",
+                    "frame_rate": fps,
+                    "fullpath": output_file,
+                }
+
+                shutil.rmtree(temp_dir)
+
+                return {"ui": {"gifs": [preview]}, "result": (str(output_file),)}
+
+            except Exception as e:
+                if os.path.exists(temp_dir):
+                    shutil.rmtree(temp_dir)
+                raise e
+
+        except Exception as e:
+            raise ValueError(e)
+

@@ -1,0 +1,982 @@
+{
+  "id": "e9519dc1-eebc-43ea-bf7c-b0ef253d33a2",
+  "revision": 0,
+  "last_node_id": 25,
+  "last_link_id": 41,
+  "nodes": [
+    {
+      "id": 10,
+      "type": "PreviewImage",
+      "pos": [
+        1823.5859321552934,
+        130.77602300649747
+      ],
+      "size": [
+        140,
+        246
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 4,
+      "inputs": [
+        {
+          "label": "images",
+          "localized_name": "图像",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 14
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.9.2",
+        "Node name for S&R": "PreviewImage",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": []
+    },
+    {
+      "id": 8,
+      "type": "RMBG",
+      "pos": [
+        1312.6155275211975,
+        132.32405364094654
+      ],
+      "size": [
+        320,
+        302
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "image",
+          "localized_name": "图像",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 10
+        },
+        {
+          "label": "model",
+          "localized_name": "模型",
+          "name": "model",
+          "type": "COMBO",
+          "widget": {
+            "name": "model"
+          },
+          "link": null
+        },
+        {
+          "label": "sensitivity",
+          "localized_name": "灵敏度",
+          "name": "sensitivity",
+          "shape": 7,
+          "type": "FLOAT",
+          "widget": {
+            "name": "sensitivity"
+          },
+          "link": null
+        },
+        {
+          "label": "process_res",
+          "localized_name": "处理分辨率",
+          "name": "process_res",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "process_res"
+          },
+          "link": null
+        },
+        {
+          "label": "mask_blur",
+          "localized_name": "遮罩模糊",
+          "name": "mask_blur",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "mask_blur"
+          },
+          "link": null
+        },
+        {
+          "label": "mask_offset",
+          "localized_name": "遮罩偏移",
+          "name": "mask_offset",
+          "shape": 7,
+          "type": "INT",
+          "widget": {
+            "name": "mask_offset"
+          },
+          "link": null
+        },
+        {
+          "label": "invert_output",
+          "localized_name": "反转输出",
+          "name": "invert_output",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "invert_output"
+          },
+          "link": null
+        },
+        {
+          "label": "refine_foreground",
+          "localized_name": "精细前景优化",
+          "name": "refine_foreground",
+          "shape": 7,
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "refine_foreground"
+          },
+          "link": null
+        },
+        {
+          "label": "background",
+          "localized_name": "背景类型",
+          "name": "background",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "background"
+          },
+          "link": null
+        },
+        {
+          "label": "background_color",
+          "localized_name": "背景颜色",
+          "name": "background_color",
+          "shape": 7,
+          "type": "COLOR",
+          "widget": {
+            "name": "background_color"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "IMAGE",
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            14,
+            25,
+            38
+          ]
+        },
+        {
+          "label": "MASK",
+          "localized_name": "遮罩",
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        },
+        {
+          "label": "MASK_IMAGE",
+          "localized_name": "遮罩图像",
+          "name": "MASK_IMAGE",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-rmbg",
+        "ver": "2.3.2",
+        "Node name for S&R": "RMBG",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "RMBG-2.0",
+        1,
+        1024,
+        0,
+        0,
+        false,
+        false,
+        "Alpha",
+        "#ffffff"
+      ],
+      "color": "#222e40",
+      "bgcolor": "#364254"
+    },
+    {
+      "id": 9,
+      "type": "VHS_VideoInfo",
+      "pos": [
+        1305.7613200126948,
+        605.2571553411718
+      ],
+      "size": [
+        234.931640625,
+        206
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "video_info",
+          "localized_name": "video_info",
+          "name": "video_info",
+          "type": "VHS_VIDEOINFO",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "label": "source_fps🟨",
+          "localized_name": "source_fps🟨",
+          "name": "source_fps🟨",
+          "type": "FLOAT",
+          "links": [
+            27,
+            40
+          ]
+        },
+        {
+          "label": "source_frame_count🟨",
+          "localized_name": "source_frame_count🟨",
+          "name": "source_frame_count🟨",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "label": "source_duration🟨",
+          "localized_name": "source_duration🟨",
+          "name": "source_duration🟨",
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "label": "source_width🟨",
+          "localized_name": "source_width🟨",
+          "name": "source_width🟨",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "label": "source_height🟨",
+          "localized_name": "source_height🟨",
+          "name": "source_height🟨",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "label": "loaded_fps🟦",
+          "localized_name": "loaded_fps🟦",
+          "name": "loaded_fps🟦",
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "label": "loaded_frame_count🟦",
+          "localized_name": "loaded_frame_count🟦",
+          "name": "loaded_frame_count🟦",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "label": "loaded_duration🟦",
+          "localized_name": "loaded_duration🟦",
+          "name": "loaded_duration🟦",
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "label": "loaded_width🟦",
+          "localized_name": "loaded_width🟦",
+          "name": "loaded_width🟦",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "label": "loaded_height🟦",
+          "localized_name": "loaded_height🟦",
+          "name": "loaded_height🟦",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-videohelpersuite",
+        "ver": "1.6.1",
+        "Node name for S&R": "VHS_VideoInfo",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": {}
+    },
+    {
+      "id": 2,
+      "type": "VHS_LoadVideo",
+      "pos": [
+        811.164184122289,
+        369.76359162189584
+      ],
+      "size": [
+        374.53125,
+        684.0317348377997
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "meta_batch",
+          "localized_name": "meta_batch",
+          "name": "meta_batch",
+          "shape": 7,
+          "type": "VHS_BatchManager",
+          "link": null
+        },
+        {
+          "label": "vae",
+          "localized_name": "vae",
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        },
+        {
+          "label": "video",
+          "localized_name": "video",
+          "name": "video",
+          "type": "COMBO",
+          "widget": {
+            "name": "video"
+          },
+          "link": null
+        },
+        {
+          "label": "force_rate",
+          "localized_name": "force_rate",
+          "name": "force_rate",
+          "type": "FLOAT",
+          "widget": {
+            "name": "force_rate"
+          },
+          "link": null
+        },
+        {
+          "label": "custom_width",
+          "localized_name": "custom_width",
+          "name": "custom_width",
+          "type": "INT",
+          "widget": {
+            "name": "custom_width"
+          },
+          "link": null
+        },
+        {
+          "label": "custom_height",
+          "localized_name": "custom_height",
+          "name": "custom_height",
+          "type": "INT",
+          "widget": {
+            "name": "custom_height"
+          },
+          "link": null
+        },
+        {
+          "label": "frame_load_cap",
+          "localized_name": "frame_load_cap",
+          "name": "frame_load_cap",
+          "type": "INT",
+          "widget": {
+            "name": "frame_load_cap"
+          },
+          "link": null
+        },
+        {
+          "label": "skip_first_frames",
+          "localized_name": "skip_first_frames",
+          "name": "skip_first_frames",
+          "type": "INT",
+          "widget": {
+            "name": "skip_first_frames"
+          },
+          "link": null
+        },
+        {
+          "label": "select_every_nth",
+          "localized_name": "select_every_nth",
+          "name": "select_every_nth",
+          "type": "INT",
+          "widget": {
+            "name": "select_every_nth"
+          },
+          "link": null
+        },
+        {
+          "label": "format",
+          "localized_name": "format",
+          "name": "format",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "format"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "IMAGE",
+          "localized_name": "图像",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            10
+          ]
+        },
+        {
+          "label": "frame_count",
+          "localized_name": "frame_count",
+          "name": "frame_count",
+          "type": "INT"
+        },
+        {
+          "label": "audio",
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            26,
+            39
+          ]
+        },
+        {
+          "label": "video_info",
+          "localized_name": "video_info",
+          "name": "video_info",
+          "type": "VHS_VIDEOINFO",
+          "links": [
+            12
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-videohelpersuite",
+        "ver": "1.6.1",
+        "Node name for S&R": "VHS_LoadVideo",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": {
+        "video": "hevc_alpha_video_20260117_220614.mov",
+        "force_rate": 0,
+        "custom_width": 0,
+        "custom_height": 0,
+        "frame_load_cap": 11,
+        "skip_first_frames": 0,
+        "select_every_nth": 1,
+        "format": "AnimateDiff",
+        "videopreview": {
+          "paused": false,
+          "hidden": false,
+          "params": {
+            "force_rate": 0,
+            "filename": "hevc_alpha_video_20260117_220614.mov",
+            "select_every_nth": 1,
+            "frame_load_cap": 11,
+            "format": "video/mov",
+            "skip_first_frames": 0,
+            "type": "input"
+          },
+          "muted": false
+        }
+      },
+      "color": "#232",
+      "bgcolor": "#353",
+      "shape": 1
+    },
+    {
+      "id": 20,
+      "type": "ShowAnything|Mie",
+      "pos": [
+        2289.9460897382746,
+        1377.0236328687026
+      ],
+      "size": [
+        703.4962937425183,
+        395.2983214027711
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "anything",
+          "localized_name": "anything",
+          "name": "anything",
+          "type": "*",
+          "link": 41
+        }
+      ],
+      "outputs": [
+        {
+          "label": "STRING",
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui_mienodes",
+        "ver": "1.0.6",
+        "Node name for S&R": "ShowAnything|Mie",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "D:\\ai\\ComfyUI-aki-v1.6-8180\\ComfyUI\\output\\hevc_alpha_videos\\hevc_alpha_video_20260117_221030.mov"
+      ]
+    },
+    {
+      "id": 11,
+      "type": "ShowAnything|Mie",
+      "pos": [
+        2260.991451023928,
+        881.890472868878
+      ],
+      "size": [
+        703.4962937425183,
+        395.2983214027711
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "anything",
+          "localized_name": "anything",
+          "name": "anything",
+          "type": "*",
+          "link": 29
+        }
+      ],
+      "outputs": [
+        {
+          "label": "STRING",
+          "localized_name": "字符串",
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui_mienodes",
+        "ver": "1.0.6",
+        "Node name for S&R": "ShowAnything|Mie",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "D:\\ai\\ComfyUI-aki-v1.6-8180\\ComfyUI\\output\\hevc_alpha_videos\\hevc_alpha_video_20260117_221029.mov"
+      ]
+    },
+    {
+      "id": 16,
+      "type": "ProRes4444VideoFromImages",
+      "pos": [
+        1783.068811808336,
+        689.9140564897878
+      ],
+      "size": [
+        310.25546875,
+        198
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "images",
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 25
+        },
+        {
+          "label": "audio",
+          "localized_name": "audio",
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 26
+        },
+        {
+          "label": "fps",
+          "localized_name": "fps",
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 27
+        },
+        {
+          "label": "filename_prefix",
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "label": "output_path",
+          "localized_name": "output_path",
+          "name": "output_path",
+          "type": "STRING",
+          "widget": {
+            "name": "output_path"
+          },
+          "link": null
+        },
+        {
+          "label": "profile",
+          "localized_name": "profile",
+          "name": "profile",
+          "type": "COMBO",
+          "widget": {
+            "name": "profile"
+          },
+          "link": null
+        },
+        {
+          "label": "quantization",
+          "localized_name": "quantization",
+          "name": "quantization",
+          "shape": 7,
+          "type": "COMBO",
+          "widget": {
+            "name": "quantization"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "output_file",
+          "localized_name": "output_file",
+          "name": "output_file",
+          "type": "STRING",
+          "links": [
+            28
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ProRes4444VideoFromImages",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        30,
+        "prores_video",
+        "prores_videos",
+        "4444",
+        "12-bit"
+      ]
+    },
+    {
+      "id": 17,
+      "type": "ProRes4444ToHEVCAlpha",
+      "pos": [
+        1778.9092846310314,
+        1054.476209182481
+      ],
+      "size": [
+        306.6119140625,
+        130
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "prores_video_path",
+          "localized_name": "prores_video_path",
+          "name": "prores_video_path",
+          "type": "STRING",
+          "widget": {
+            "name": "prores_video_path"
+          },
+          "link": 28
+        },
+        {
+          "label": "filename_prefix",
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "label": "output_path",
+          "localized_name": "output_path",
+          "name": "output_path",
+          "type": "STRING",
+          "widget": {
+            "name": "output_path"
+          },
+          "link": null
+        },
+        {
+          "label": "crf",
+          "localized_name": "crf",
+          "name": "crf",
+          "type": "INT",
+          "widget": {
+            "name": "crf"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "output_file",
+          "localized_name": "output_file",
+          "name": "output_file",
+          "type": "STRING",
+          "links": [
+            29
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ProRes4444ToHEVCAlpha",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "",
+        "hevc_alpha_video",
+        "hevc_alpha_videos",
+        23
+      ]
+    },
+    {
+      "id": 25,
+      "type": "HEVCAlphaVideo",
+      "pos": [
+        1774.9297602752888,
+        1313.6612206414077
+      ],
+      "size": [
+        303.3443359375,
+        198
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "images",
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 38
+        },
+        {
+          "label": "audio",
+          "localized_name": "audio",
+          "name": "audio",
+          "shape": 7,
+          "type": "AUDIO",
+          "link": 39
+        },
+        {
+          "label": "fps",
+          "localized_name": "fps",
+          "name": "fps",
+          "type": "FLOAT",
+          "widget": {
+            "name": "fps"
+          },
+          "link": 40
+        },
+        {
+          "label": "filename_prefix",
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        },
+        {
+          "label": "output_path",
+          "localized_name": "output_path",
+          "name": "output_path",
+          "type": "STRING",
+          "widget": {
+            "name": "output_path"
+          },
+          "link": null
+        },
+        {
+          "label": "crf",
+          "localized_name": "crf",
+          "name": "crf",
+          "type": "INT",
+          "widget": {
+            "name": "crf"
+          },
+          "link": null
+        },
+        {
+          "label": "pixel_format",
+          "localized_name": "pixel_format",
+          "name": "pixel_format",
+          "type": "COMBO",
+          "widget": {
+            "name": "pixel_format"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "output_file",
+          "localized_name": "output_file",
+          "name": "output_file",
+          "type": "STRING",
+          "links": [
+            41
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "HEVCAlphaVideo",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        30,
+        "hevc_alpha_video",
+        "hevc_alpha_videos",
+        23,
+        "yuva420p"
+      ]
+    }
+  ],
+  "links": [
+    [
+      10,
+      2,
+      0,
+      8,
+      0,
+      "IMAGE"
+    ],
+    [
+      12,
+      2,
+      3,
+      9,
+      0,
+      "VHS_VIDEOINFO"
+    ],
+    [
+      14,
+      8,
+      0,
+      10,
+      0,
+      "IMAGE"
+    ],
+    [
+      25,
+      8,
+      0,
+      16,
+      0,
+      "IMAGE"
+    ],
+    [
+      26,
+      2,
+      2,
+      16,
+      1,
+      "AUDIO"
+    ],
+    [
+      27,
+      9,
+      0,
+      16,
+      2,
+      "FLOAT"
+    ],
+    [
+      28,
+      16,
+      0,
+      17,
+      0,
+      "STRING"
+    ],
+    [
+      29,
+      17,
+      0,
+      11,
+      0,
+      "STRING"
+    ],
+    [
+      38,
+      8,
+      0,
+      25,
+      0,
+      "IMAGE"
+    ],
+    [
+      39,
+      2,
+      2,
+      25,
+      1,
+      "AUDIO"
+    ],
+    [
+      40,
+      9,
+      0,
+      25,
+      2,
+      "FLOAT"
+    ],
+    [
+      41,
+      25,
+      0,
+      20,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "workflowRendererVersion": "LG",
+    "ue_links": [],
+    "ds": {
+      "scale": 0.7972024500000008,
+      "offset": [
+        -228.04944584106903,
+        33.349856750755976
+      ]
+    },
+    "links_added_by_ue": []
+  },
+  "version": 0.4
+}
